@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Recíproca — Mentorías gratuitas para emprendedores</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBHHLEFEW3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DBHHLEFEW3');
+</script>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){ emailjs.init({ publicKey: "TU_PUBLIC_KEY" }); })();
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#fff}
+a{text-decoration:none;color:inherit}
+
+.site-nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:0.5px solid #e5e5e5;background:#fff;position:sticky;top:0;z-index:100}
+.nav-logo{font-size:18px;font-weight:500;letter-spacing:-0.3px}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:15px;color:#666}
+.nav-links a:hover{color:#1a1a1a}
+.nav-ig{display:flex;align-items:center;gap:6px;background:#1a1a1a;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500}
+.nav-ig svg{width:16px;height:16px;fill:#fff}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:420px;border-bottom:0.5px solid #e5e5e5}
+.hero-text{padding:3rem 2rem;display:flex;flex-direction:column;justify-content:center}
+.hero-text h1{font-size:48px;font-weight:500;letter-spacing:-2px;line-height:1.05;margin-bottom:1.25rem}
+.hero-text p{font-size:17px;color:#555;line-height:1.65;margin-bottom:2rem;max-width:380px}
+.hero-ctas{display:flex;flex-direction:column;gap:10px;max-width:300px}
+.btn-solid{background:#1a1a1a;color:#fff;border:none;padding:14px 22px;border-radius:8px;font-size:16px;cursor:pointer;font-weight:500;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+.btn-solid:hover{opacity:0.85}
+.btn-solid:disabled{opacity:0.5;cursor:not-allowed}
+.btn-ghost{background:transparent;color:#1a1a1a;border:0.5px solid #999;padding:14px 22px;border-radius:8px;font-size:16px;cursor:pointer;font-weight:500;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+.btn-ghost:hover{background:#f5f5f5}
+.hero-visual{background:#1a1a1a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+.section{padding:3.5rem 2rem;border-bottom:0.5px solid #e5e5e5}
+.section-inner{max-width:900px;margin:0 auto}
+.section-label{font-size:12px;letter-spacing:0.08em;color:#999;text-transform:uppercase;margin-bottom:0.75rem}
+.section h2{font-size:30px;font-weight:500;letter-spacing:-0.5px;margin-bottom:1rem}
+.lead{font-size:17px;color:#555;line-height:1.65;margin-bottom:2.5rem;max-width:560px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e5e5e5;border:0.5px solid #e5e5e5;border-radius:12px;overflow:hidden}
+.pillar{background:#fff;padding:1.75rem 1.5rem}
+.pillar-num{font-size:32px;font-weight:500;letter-spacing:-1px;color:#ccc;margin-bottom:1rem}
+.pillar h3{font-size:17px;font-weight:500;margin-bottom:0.6rem}
+.pillar p{font-size:15px;color:#555;line-height:1.6}
+
+.form-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:0.5px solid #e5e5e5}
+.ftab{padding:12px 0;margin-right:2rem;font-size:16px;cursor:pointer;background:none;border:none;font-family:inherit;color:#999;border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.ftab.active{color:#1a1a1a;border-bottom:2px solid #1a1a1a;font-weight:500}
+.panel{display:none}
+.panel.active{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:14px;color:#666}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 14px;border:0.5px solid #ccc;border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:#1a1a1a;outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#1a1a1a}
+.fg textarea{min-height:100px;resize:vertical}
+.form-submit{grid-column:1/-1;margin-top:0.5rem}
+.fnote{font-size:13px;color:#aaa;margin-top:1rem;grid-column:1/-1}
+.success-banner{display:none;background:#f0faf4;border:0.5px solid #6fcf97;border-radius:8px;padding:1rem 1.25rem;color:#1a7a3f;font-size:15px;margin-top:1rem;grid-column:1/-1}
+.error-banner{display:none;background:#fff0f0;border:0.5px solid #f09595;border-radius:8px;padding:1rem 1.25rem;color:#a32d2d;font-size:15px;margin-top:1rem;grid-column:1/-1}
+
+.contact-section{padding:3rem 2rem}
+.contact-inner{max-width:900px;margin:0 auto}
+.contact-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.contact-card{flex:1;min-width:180px;background:#f5f5f5;border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:8px}
+.cc-label{font-size:12px;color:#999;text-transform:uppercase;letter-spacing:0.06em}
+.cc-val{font-size:16px;font-weight:500}
+.ig-big-btn{display:flex;align-items:center;gap:10px;background:#1a1a1a;color:#fff;padding:14px 20px;border-radius:8px;font-size:16px;font-weight:500;cursor:pointer;width:fit-content;margin-top:1.5rem}
+.ig-big-btn svg{width:22px;height:22px;fill:#fff}
+.ig-big-btn:hover{opacity:0.85}
+
+.site-footer{padding:1.5rem 2rem;border-top:0.5px solid #e5e5e5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:14px;color:#aaa}
+.footer-ig{display:flex;align-items:center;gap:6px;font-size:14px;color:#666}
+.footer-ig svg{width:16px;height:16px;fill:#666}
+
+@media(max-width:680px){
+  .hero{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero-text{padding:2.5rem 1.25rem}
+  .hero-text h1{font-size:36px}
+  .hero-ctas{max-width:100%}
+  .pillars{grid-template-columns:1fr}
+  .section{padding:2.5rem 1.25rem}
+  .panel.active{grid-template-columns:1fr}
+  .nav-links a:not(.nav-ig){display:none}
+  .contact-section{padding:2.5rem 1.25rem}
+  .site-footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <span class="nav-logo">Recíproca</span>
+  <div class="nav-links">
+    <a href="#como">Cómo funciona</a>
+    <a href="#formulario">Participar</a>
+    <a class="nav-ig" href="https://instagram.com/reciproca.uy" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @reciproca.uy
+    </a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>Lo que das,<br>vuelve.</h1>
+    <p>Mentorías gratuitas para emprendedores uruguayos. Te conectamos con mentores voluntarios que ya recorrieron el camino.</p>
+    <div class="hero-ctas">
+      <a class="btn-solid" href="#formulario" onclick="goTab('emp')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Quiero mentoría
+      </a>
+      <a class="btn-ghost" href="#formulario" onclick="goTab('men')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Ser mentor voluntario
+      </a>
+      <a class="btn-ghost" href="https://instagram.com/reciproca.uy" target="_blank" style="border-color:#e5e5e5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Seguinos en Instagram
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg width="100%" height="100%" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+      <rect width="500" height="420" fill="#1a1a1a"/>
+      <circle cx="250" cy="210" r="140" fill="none" stroke="#333" stroke-width="1"/>
+      <circle cx="250" cy="210" r="100" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+      <circle cx="250" cy="210" r="60" fill="none" stroke="#303030" stroke-width="1"/>
+      <circle cx="250" cy="70" r="22" fill="#f0f0f0"/>
+      <circle cx="375" cy="280" r="22" fill="#f0f0f0"/>
+      <circle cx="125" cy="280" r="22" fill="#f0f0f0"/>
+      <path d="M250 92 L375 260" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <path d="M375 260 L155 280" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <path d="M135 265 L238 90" stroke="#555" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <text x="250" y="66" text-anchor="middle" fill="#1a1a1a" font-size="11" font-family="sans-serif" font-weight="600">A</text>
+      <text x="375" y="276" text-anchor="middle" fill="#1a1a1a" font-size="11" font-family="sans-serif" font-weight="600">B</text>
+      <text x="125" y="276" text-anchor="middle" fill="#1a1a1a" font-size="11" font-family="sans-serif" font-weight="600">C</text>
+      <text x="250" y="200" text-anchor="middle" fill="#888" font-size="13" font-family="sans-serif">RECÍPR</text>
+      <text x="250" y="220" text-anchor="middle" fill="#666" font-size="11" font-family="sans-serif">CA</text>
+      <circle cx="250" cy="210" r="4" fill="#888"/>
+    </svg>
+  </div>
+</div>
+
+<div class="section" id="como">
+  <div class="section-inner">
+    <div class="section-label">Cómo funciona</div>
+    <h2>Simple, gratuito, recíproco.</h2>
+    <p class="lead">Conectamos a quienes tienen experiencia con quienes están dando sus primeros pasos. Sin costo, sin burocracia.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Te conectamos</h3>
+        <p>Analizamos tu perfil y te vinculamos con el mentor más adecuado para tu tipo de emprendimiento y etapa.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Mentoría a medida</h3>
+        <p>Sesiones según tus necesidades reales: validar una idea, escalar el negocio, finanzas, marketing o estrategia.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>La cadena continúa</h3>
+        <p>Quienes reciben apoyo hoy podrán dar mentoría mañana. El conocimiento circula y la comunidad crece.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="formulario">
+  <div class="section-inner">
+    <div class="section-label">Participar</div>
+    <h2>Sumate a Recíproca.</h2>
+    <p class="lead">Completá el formulario y te contactamos en menos de 48 horas.</p>
+    <div class="form-tabs">
+      <button class="ftab active" id="tab-emp" onclick="switchF('emp')">Soy emprendedor</button>
+      <button class="ftab" id="tab-men" onclick="switchF('men')">Quiero ser mentor</button>
+    </div>
+
+    <!-- Formulario Emprendedor -->
+    <div id="panel-emp" class="panel active">
+      <div class="fg"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Tu nombre"/></div>
+      <div class="fg"><label>Email</label><input type="email" name="email" placeholder="hola@ejemplo.com"/></div>
+      <div class="fg"><label>Celular</label><input type="tel" name="celular" placeholder="09X XXX XXX"/></div>
+      <div class="fg"><label>Ciudad</label><input type="text" name="ciudad" placeholder="Montevideo, interior..."/></div>
+      <div class="fg full"><label>Etapa de tu emprendimiento</label>
+        <select name="etapa"><option value="">Seleccioná una opción</option><option>Tengo una idea, aún no empecé</option><option>Comenzando (menos de 1 año)</option><option>En marcha (1–3 años)</option><option>Creciendo (más de 3 años)</option></select>
+      </div>
+      <div class="fg full"><label>¿De qué trata tu emprendimiento?</label><textarea name="descripcion" placeholder="Describí brevemente tu idea o negocio..."></textarea></div>
+      <div class="fg full"><label>¿En qué área necesitás ayuda?</label>
+        <select name="area_ayuda"><option value="">Seleccioná una opción</option><option>Validar mi idea</option><option>Ventas y marketing</option><option>Finanzas y costos</option><option>Operaciones</option><option>Tecnología y producto</option><option>Orientación general</option></select>
+      </div>
+      <div class="form-submit full">
+        <button id="btn-emp" class="btn-solid" style="width:100%;font-size:17px;padding:16px" onclick="sendForm('panel-emp','ok-emp','err-emp','Emprendedor','btn-emp','Enviar solicitud')">Enviar solicitud</button>
+      </div>
+      <div id="ok-emp" class="success-banner">¡Tu solicitud fue enviada! Te contactamos pronto.</div>
+      <div id="err-emp" class="error-banner">Hubo un error al enviar. Por favor escribinos a reciproca.uy@gmail.com</div>
+      <p class="fnote">Tu información se usa únicamente para coordinarte con un mentor. No la compartimos con terceros.</p>
+    </div>
+
+    <!-- Formulario Mentor -->
+    <div id="panel-men" class="panel">
+      <div class="fg"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Tu nombre"/></div>
+      <div class="fg"><label>Email</label><input type="email" name="email" placeholder="hola@ejemplo.com"/></div>
+      <div class="fg"><label>Celular</label><input type="tel" name="celular" placeholder="09X XXX XXX"/></div>
+      <div class="fg"><label>LinkedIn (opcional)</label><input type="url" name="linkedin" placeholder="linkedin.com/in/..."/></div>
+      <div class="fg full"><label>¿En qué área tenés experiencia?</label>
+        <select name="area_experiencia"><option value="">Seleccioná una opción</option><option>Emprendimiento y startups</option><option>Ventas y marketing</option><option>Finanzas y contabilidad</option><option>Tecnología</option><option>Recursos humanos</option><option>Agronegocios</option><option>Otra</option></select>
+      </div>
+      <div class="fg full"><label>Contanos sobre tu experiencia</label><textarea name="experiencia" placeholder="¿En qué trabajás? ¿Qué podés aportar?"></textarea></div>
+      <div class="fg full"><label>Horas disponibles por mes</label>
+        <select name="horas"><option value="">Seleccioná una opción</option><option>1–2 horas</option><option>2–4 horas</option><option>4–8 horas</option><option>Más de 8 horas</option></select>
+      </div>
+      <div class="form-submit full">
+        <button id="btn-men" class="btn-solid" style="width:100%;font-size:17px;padding:16px" onclick="sendForm('panel-men','ok-men','err-men','Mentor','btn-men','Quiero ser mentor')">Quiero ser mentor</button>
+      </div>
+      <div id="ok-men" class="success-banner">¡Gracias por sumarte! Te contactamos pronto.</div>
+      <div id="err-men" class="error-banner">Hubo un error al enviar. Por favor escribinos a reciproca.uy@gmail.com</div>
+      <p class="fnote">Tu participación es completamente voluntaria. Recíproca coordina y acompaña el proceso.</p>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section" id="contacto">
+  <div class="contact-inner">
+    <div class="section-label">Contacto</div>
+    <h2 style="font-size:30px;font-weight:500;letter-spacing:-0.5px;margin-bottom:0.5rem">¿Dudas? Escribinos.</h2>
+    <p style="font-size:17px;color:#555;line-height:1.6">Estamos en Uruguay y respondemos rápido.</p>
+    <div class="contact-row">
+      <div class="contact-card">
+        <span class="cc-label">Email</span>
+        <span class="cc-val">reciproca.uy@gmail.com</span>
+      </div>
+      <div class="contact-card">
+        <span class="cc-label">Celular / WhatsApp</span>
+        <span class="cc-val">098 743 642</span>
+      </div>
+    </div>
+    <a class="ig-big-btn" href="https://instagram.com/reciproca.uy" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Seguinos en Instagram — @reciproca.uy
+    </a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span class="footer-copy">Recíproca · Uruguay · Mentorías gratuitas para emprendedores</span>
+  <a class="footer-ig" href="https://instagram.com/reciproca.uy" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    @reciproca.uy
+  </a>
+</footer>
+
+<script>
+const SERVICE_ID = "TU_SERVICE_ID";
+const TEMPLATE_ID = "TU_TEMPLATE_ID";
+
+function switchF(name){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+function goTab(name){
+  setTimeout(()=>switchF(name),300);
+}
+
+function sendForm(panelId, successId, errorId, tipo, btnId, btnLabel){
+  const panel = document.getElementById(panelId);
+  const inputs = panel.querySelectorAll('input, select, textarea');
+  const btn = document.getElementById(btnId);
+
+  let params = { tipo_formulario: tipo };
+  inputs.forEach(inp => { if(inp.name) params[inp.name] = inp.value || '—'; });
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  emailjs.send(SERVICE_ID, TEMPLATE_ID, params)
+    .then(() => {
+      const ok = document.getElementById(successId);
+      ok.style.display = 'block';
+      setTimeout(() => ok.style.display = 'none', 6000);
+      inputs.forEach(inp => inp.value = '');
+      gtag('event', 'form_submit', { event_category: 'formulario', event_label: tipo });
+    })
+    .catch(() => {
+      const err = document.getElementById(errorId);
+      err.style.display = 'block';
+      setTimeout(() => err.style.display = 'none', 6000);
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = btnLabel;
+    });
+}
+</script>
+</html>
+<script>
+(function(){
+  emailjs.init({ publicKey: "DsUETxFgwo9MeA2lC" });
+})();
+
+const SERVICE_ID = "service_k633qen";
+const TEMPLATE_ID = "template_utw3l3a";
+
+// Capturar formularios
+document.querySelectorAll("form").forEach(form => {
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let params = {};
+
+    // agarrar todos los inputs del form
+    this.querySelectorAll("input, textarea, select").forEach(inp => {
+      if (inp.name) {
+        params[inp.name] = inp.value;
+      }
+    });
+
+    // detectar tipo de formulario
+    params["tipo_formulario"] = this.id || "formulario";
+
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, params)
+      .then(() => {
+        alert("Mensaje enviado correctamente 🙌");
+        this.reset();
+      })
+      .catch((error) => {
+        alert("Error al enviar 😢");
+        console.log(error);
+      });
+  });
+});
+</script>
+</body>
