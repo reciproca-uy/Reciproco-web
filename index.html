@@ -195,42 +195,174 @@ a{text-decoration:none;color:inherit}
 
     <!-- Formulario Emprendedor -->
     <div id="panel-emp" class="panel active">
-      <div class="fg"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Tu nombre"/></div>
+
+      <div class="fg full" style="margin-bottom:0.25rem"><p style="font-size:13px;font-weight:600;color:#999;letter-spacing:0.08em;text-transform:uppercase">Datos personales</p></div>
+      <div class="fg"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Tu nombre y apellido"/></div>
       <div class="fg"><label>Email</label><input type="email" name="email" placeholder="hola@ejemplo.com"/></div>
-      <div class="fg"><label>Celular</label><input type="tel" name="celular" placeholder="09X XXX XXX"/></div>
-      <div class="fg"><label>Ciudad</label><input type="text" name="ciudad" placeholder="Montevideo, interior..."/></div>
-      <div class="fg full"><label>Etapa de tu emprendimiento</label>
-        <select name="etapa"><option value="">Seleccioná una opción</option><option>Tengo una idea, aún no empecé</option><option>Comenzando (menos de 1 año)</option><option>En marcha (1–3 años)</option><option>Creciendo (más de 3 años)</option></select>
+      <div class="fg"><label>Celular / WhatsApp</label><input type="tel" name="celular" placeholder="+598 9X XXX XXX"/></div>
+      <div class="fg"><label>Ciudad</label><input type="text" name="ciudad" placeholder="Ej: Montevideo"/></div>
+      <div class="fg full"><label>LinkedIn <span style="font-weight:400;color:#aaa">(opcional)</span></label><input type="url" name="linkedin" placeholder="linkedin.com/in/tu-perfil"/></div>
+
+      <div class="fg full" style="margin-top:0.75rem;margin-bottom:0.25rem"><p style="font-size:13px;font-weight:600;color:#999;letter-spacing:0.08em;text-transform:uppercase">Tu proyecto</p></div>
+      <div class="fg full"><label>Nombre del emprendimiento</label><input type="text" name="nombre_emprendimiento" placeholder="¿Cómo se llama tu proyecto?"/></div>
+      <div class="fg full"><label>¿A qué se dedica tu emprendimiento?</label><textarea name="descripcion" placeholder="Contanos qué hacés, a quién le vendés y cuál es tu propuesta de valor."></textarea></div>
+      <div class="fg"><label>Etapa actual</label>
+        <select name="etapa">
+          <option value="">Seleccioná una opción</option>
+          <option>Tengo solo la idea, aún no arranqué</option>
+          <option>Estoy desarrollando el producto o servicio</option>
+          <option>Ya tengo clientes, soy muy nuevo/a</option>
+          <option>Estoy en etapa de crecimiento</option>
+          <option>Quiero reorientar o relanzar mi negocio</option>
+        </select>
       </div>
-      <div class="fg full"><label>¿De qué trata tu emprendimiento?</label><textarea name="descripcion" placeholder="Describí brevemente tu idea o negocio..."></textarea></div>
-      <div class="fg full"><label>¿En qué área necesitás ayuda?</label>
-        <select name="area_ayuda"><option value="">Seleccioná una opción</option><option>Validar mi idea</option><option>Ventas y marketing</option><option>Finanzas y costos</option><option>Operaciones</option><option>Tecnología y producto</option><option>Orientación general</option></select>
+      <div class="fg"><label>¿Cuánto tiempo lleva activo?</label>
+        <select name="tiempo_activo">
+          <option value="">Seleccioná una opción</option>
+          <option>Menos de 3 meses</option>
+          <option>3 a 12 meses</option>
+          <option>1 a 3 años</option>
+          <option>Más de 3 años</option>
+        </select>
       </div>
+      <div class="fg full"><label>¿Trabajás solo/a o en equipo?</label>
+        <select name="equipo">
+          <option value="">Seleccioná una opción</option>
+          <option>Solo/a</option>
+          <option>Con 1 socio/a</option>
+          <option>Con equipo pequeño (2–5 personas)</option>
+          <option>Con equipo más grande</option>
+        </select>
+      </div>
+
+      <div class="fg full" style="margin-top:0.75rem;margin-bottom:0.25rem"><p style="font-size:13px;font-weight:600;color:#999;letter-spacing:0.08em;text-transform:uppercase">Qué necesitás</p></div>
+      <div class="fg full">
+        <label>¿En qué área necesitás más ayuda? <span style="font-weight:400;color:#aaa">(podés elegir varias)</span></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_estrategia" value="Estrategia y modelo de negocio" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Estrategia y modelo de negocio</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_marketing" value="Marketing y ventas" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Marketing y ventas</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_finanzas" value="Finanzas y costos" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Finanzas y costos</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_comunicacion" value="Comunicación y marca" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Comunicación y marca</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_operaciones" value="Operaciones y procesos" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Operaciones y procesos</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_tecnologia" value="Tecnología y digitalización" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Tecnología y digitalización</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_coaching" value="Acompañamiento emocional / coaching" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Acompañamiento emocional</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="area_otro_emp" value="Otro" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Otro</label>
+        </div>
+      </div>
+      <div class="fg full"><label>Describí el principal desafío que enfrentás hoy</label><textarea name="desafio" placeholder="Sé específico/a. Cuanto más claro, mejor podemos hacer el match."></textarea></div>
+      <div class="fg full"><label>¿Qué esperás lograr con la mentoría?</label><textarea name="expectativas" placeholder="¿Qué resultado concreto te gustaría alcanzar?"></textarea></div>
+      <div class="fg"><label>Disponibilidad horaria</label>
+        <select name="disponibilidad">
+          <option value="">Seleccioná una opción</option>
+          <option>1 hora por semana</option>
+          <option>2 horas por semana</option>
+          <option>Más de 2 horas por semana</option>
+          <option>Flexible, me adapto</option>
+        </select>
+      </div>
+      <div class="fg"><label>Modalidad preferida</label>
+        <select name="modalidad">
+          <option value="">Seleccioná una opción</option>
+          <option>Virtual (videollamada)</option>
+          <option>Presencial (Montevideo)</option>
+          <option>Indistinto</option>
+        </select>
+      </div>
+      <div class="fg full"><label>¿Algo más que quieras contarnos? <span style="font-weight:400;color:#aaa">(opcional)</span></label><textarea name="comentarios" placeholder="Cualquier contexto adicional que nos ayude a entenderte mejor."></textarea></div>
+
       <div class="form-submit full">
-        <button id="btn-emp" class="btn-solid" style="width:100%;font-size:17px;padding:16px" onclick="sendForm('panel-emp','ok-emp','err-emp','Emprendedor','btn-emp','Enviar solicitud')">Enviar solicitud</button>
+        <div style="background:#f5f5f5;border-left:3px solid #1a1a1a;padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:#666;line-height:1.5;margin-bottom:1rem"><strong style="color:#1a1a1a">Proceso de selección:</strong> Revisamos cada aplicación para hacer el mejor match posible. Te contactaremos dentro de los próximos <strong style="color:#1a1a1a">14 días hábiles</strong> para confirmar tu participación.</div>
+        <button id="btn-emp" class="btn-solid" style="width:100%;font-size:17px;padding:16px" onclick="sendForm('panel-emp','ok-emp','err-emp','Emprendedor','btn-emp','Enviar mi aplicación')">Enviar mi aplicación</button>
       </div>
-      <div id="ok-emp" class="success-banner">¡Tu solicitud fue enviada! Te contactamos pronto.</div>
+      <div id="ok-emp" class="success-banner">¡Tu solicitud fue enviada! Revisamos tu perfil y te contactamos dentro de los próximos 14 días hábiles.</div>
       <div id="err-emp" class="error-banner">Hubo un error al enviar. Por favor escribinos a reciproca.uy@gmail.com</div>
       <p class="fnote">Tu información se usa únicamente para coordinarte con un mentor. No la compartimos con terceros.</p>
     </div>
 
     <!-- Formulario Mentor -->
     <div id="panel-men" class="panel">
-      <div class="fg"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Tu nombre"/></div>
+
+      <div class="fg full" style="margin-bottom:0.25rem"><p style="font-size:13px;font-weight:600;color:#999;letter-spacing:0.08em;text-transform:uppercase">Datos personales</p></div>
+      <div class="fg"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Tu nombre y apellido"/></div>
       <div class="fg"><label>Email</label><input type="email" name="email" placeholder="hola@ejemplo.com"/></div>
-      <div class="fg"><label>Celular</label><input type="tel" name="celular" placeholder="09X XXX XXX"/></div>
-      <div class="fg"><label>LinkedIn (opcional)</label><input type="url" name="linkedin" placeholder="linkedin.com/in/..."/></div>
-      <div class="fg full"><label>¿En qué área tenés experiencia?</label>
-        <select name="area_experiencia"><option value="">Seleccioná una opción</option><option>Emprendimiento y startups</option><option>Ventas y marketing</option><option>Finanzas y contabilidad</option><option>Tecnología</option><option>Recursos humanos</option><option>Agronegocios</option><option>Otra</option></select>
+      <div class="fg"><label>Celular / WhatsApp</label><input type="tel" name="celular" placeholder="+598 9X XXX XXX"/></div>
+      <div class="fg"><label>Ciudad</label><input type="text" name="ciudad" placeholder="Ej: Montevideo"/></div>
+      <div class="fg full"><label>LinkedIn <span style="font-weight:400;color:#aaa">(opcional pero recomendado)</span></label><input type="url" name="linkedin" placeholder="linkedin.com/in/tu-perfil"/></div>
+      <div class="fg full"><label>Profesión / Rol actual</label><input type="text" name="profesion" placeholder="Ej: Contadora, Directora de Marketing, Emprendedora..."/></div>
+
+      <div class="fg full" style="margin-top:0.75rem;margin-bottom:0.25rem"><p style="font-size:13px;font-weight:600;color:#999;letter-spacing:0.08em;text-transform:uppercase">Tu experiencia</p></div>
+      <div class="fg full">
+        <label>¿En qué áreas podés mentorear? <span style="font-weight:400;color:#aaa">(elegí todas las que apliquen)</span></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_estrategia" value="Estrategia y modelo de negocio" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Estrategia y modelo de negocio</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_marketing" value="Marketing y ventas" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Marketing y ventas</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_finanzas" value="Finanzas y costos" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Finanzas y costos</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_comunicacion" value="Comunicación y marca" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Comunicación y marca</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_operaciones" value="Operaciones y procesos" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Operaciones y procesos</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_tecnologia" value="Tecnología y digitalización" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Tecnología y digitalización</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_coaching" value="Coaching / acompañamiento emocional" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Coaching / acompañamiento emocional</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_rrhh" value="Recursos humanos y liderazgo" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Recursos humanos y liderazgo</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_legal" value="Legal y regulatorio" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Legal y regulatorio</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_financiamiento" value="Acceso a financiamiento" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Acceso a financiamiento</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_exportacion" value="Exportación e internacionalización" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Exportación / internacionalización</label>
+          <label style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="men_otro" value="Otro" style="margin-top:2px;accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Otro</label>
+        </div>
       </div>
-      <div class="fg full"><label>Contanos sobre tu experiencia</label><textarea name="experiencia" placeholder="¿En qué trabajás? ¿Qué podés aportar?"></textarea></div>
-      <div class="fg full"><label>Horas disponibles por mes</label>
-        <select name="horas"><option value="">Seleccioná una opción</option><option>1–2 horas</option><option>2–4 horas</option><option>4–8 horas</option><option>Más de 8 horas</option></select>
+      <div class="fg full"><label>Contanos tu trayectoria relevante</label><textarea name="experiencia" placeholder="¿Qué hiciste? ¿Qué empresas, proyectos o roles relevantes tuviste? ¿Qué resultados concretos lograste?"></textarea></div>
+      <div class="fg full"><label>¿Emprendiste alguna vez? <span style="font-weight:400;color:#aaa">(no es requisito)</span></label>
+        <select name="emprendio">
+          <option value="">Seleccioná una opción</option>
+          <option>Sí, tengo o tuve mi propio emprendimiento</option>
+          <option>No, pero tengo experiencia acompañando emprendedores</option>
+          <option>No, mi experiencia es principalmente en relación de dependencia</option>
+        </select>
       </div>
+      <div class="fg full"><label>¿Por qué querés ser mentor/a en Recíproca?</label><textarea name="motivacion" placeholder="Contanos qué te motivó a sumarte y qué esperás aportar."></textarea></div>
+
+      <div class="fg full" style="margin-top:0.75rem;margin-bottom:0.25rem"><p style="font-size:13px;font-weight:600;color:#999;letter-spacing:0.08em;text-transform:uppercase">Disponibilidad</p></div>
+      <div class="fg"><label>Horas disponibles por semana</label>
+        <select name="horas">
+          <option value="">Seleccioná una opción</option>
+          <option>1 hora por semana</option>
+          <option>2 horas por semana</option>
+          <option>Más de 2 horas por semana</option>
+          <option>Variable, me adapto al caso</option>
+        </select>
+      </div>
+      <div class="fg"><label>Modalidad</label>
+        <select name="modalidad">
+          <option value="">Seleccioná una opción</option>
+          <option>Virtual (videollamada)</option>
+          <option>Presencial (Montevideo)</option>
+          <option>Indistinto</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label>Franjas horarias disponibles <span style="font-weight:400;color:#aaa">(podés elegir varias)</span></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="franja_manana" value="Mañanas (8:00–12:00)" style="accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Mañanas (8–12h)</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="franja_mediodia" value="Mediodía (12:00–14:00)" style="accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Mediodía (12–14h)</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="franja_tarde" value="Tarde (14:00–18:00)" style="accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Tarde (14–18h)</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="franja_noche" value="Noche (18:00–21:00)" style="accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Noche (18–21h)</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="franja_finde" value="Fines de semana" style="accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Fines de semana</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:0.5px solid #e0e0e0;border-radius:8px;cursor:pointer;background:#fafafa;font-size:14px;color:#1a1a1a"><input type="checkbox" name="franja_flexible" value="Flexible" style="accent-color:#1a1a1a;width:15px;height:15px;flex-shrink:0"> Flexible</label>
+        </div>
+      </div>
+      <div class="fg full"><label>¿Podés comprometerte con al menos un emprendedor durante 2 meses?</label>
+        <select name="compromiso">
+          <option value="">Seleccioná una opción</option>
+          <option>Sí, sin problema</option>
+          <option>Sí, pero necesito flexibilidad</option>
+          <option>Depende del caso, prefiero evaluar</option>
+        </select>
+      </div>
+      <div class="fg full"><label>¿Algo más que quieras contarnos? <span style="font-weight:400;color:#aaa">(opcional)</span></label><textarea name="comentarios" placeholder="Cualquier detalle adicional que nos ayude a hacer el mejor match."></textarea></div>
+
       <div class="form-submit full">
-        <button id="btn-men" class="btn-solid" style="width:100%;font-size:17px;padding:16px" onclick="sendForm('panel-men','ok-men','err-men','Mentor','btn-men','Quiero ser mentor')">Quiero ser mentor</button>
+        <div style="background:#f5f5f5;border-left:3px solid #1a1a1a;padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;color:#666;line-height:1.5;margin-bottom:1rem"><strong style="color:#1a1a1a">Proceso de validación:</strong> Revisamos cada perfil para garantizar la calidad de la red. Te contactaremos dentro de los próximos <strong style="color:#1a1a1a">14 días hábiles</strong> para una breve charla de validación y coordinar tu primer match.</div>
+        <button id="btn-men" class="btn-solid" style="width:100%;font-size:17px;padding:16px" onclick="sendForm('panel-men','ok-men','err-men','Mentor','btn-men','Quiero ser mentor/a')">Quiero ser mentor/a</button>
       </div>
-      <div id="ok-men" class="success-banner">¡Gracias por sumarte! Te contactamos pronto.</div>
+      <div id="ok-men" class="success-banner">¡Gracias por sumarte! Revisamos tu perfil y te contactamos dentro de los próximos 14 días hábiles.</div>
       <div id="err-men" class="error-banner">Hubo un error al enviar. Por favor escribinos a reciproca.uy@gmail.com</div>
       <p class="fnote">Tu participación es completamente voluntaria. Recíproca coordina y acompaña el proceso.</p>
     </div>
@@ -245,7 +377,7 @@ a{text-decoration:none;color:inherit}
     <div class="contact-row">
       <div class="contact-card">
         <span class="cc-label">Email</span>
-        <span class="cc-val">reciproca.uy@gmail.com</span>
+        <span class="cc-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4a382f29233a3825292b643f330a2d272b232664292527">[email&#160;protected]</a></span>
       </div>
       <div class="contact-card">
         <span class="cc-label">Celular / WhatsApp</span>
@@ -267,7 +399,7 @@ a{text-decoration:none;color:inherit}
   </a>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 const SERVICE_ID = "TU_SERVICE_ID";
 const TEMPLATE_ID = "TU_TEMPLATE_ID";
 
@@ -283,11 +415,24 @@ function goTab(name){
 
 function sendForm(panelId, successId, errorId, tipo, btnId, btnLabel){
   const panel = document.getElementById(panelId);
-  const inputs = panel.querySelectorAll('input, select, textarea');
   const btn = document.getElementById(btnId);
 
   let params = { tipo_formulario: tipo };
-  inputs.forEach(inp => { if(inp.name) params[inp.name] = inp.value || '—'; });
+
+  // Campos normales
+  panel.querySelectorAll('input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea').forEach(inp => {
+    if(inp.name) params[inp.name] = inp.value || '—';
+  });
+
+  // Checkboxes: agrupar los marcados por nombre de área
+  let checkedByGroup = {};
+  panel.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    if(cb.checked) {
+      checkedByGroup['areas_seleccionadas'] = checkedByGroup['areas_seleccionadas'] || [];
+      checkedByGroup['areas_seleccionadas'].push(cb.value);
+    }
+  });
+  params['areas_seleccionadas'] = checkedByGroup['areas_seleccionadas'] ? checkedByGroup['areas_seleccionadas'].join(', ') : '—';
 
   btn.disabled = true;
   btn.textContent = 'Enviando...';
@@ -296,14 +441,14 @@ function sendForm(panelId, successId, errorId, tipo, btnId, btnLabel){
     .then(() => {
       const ok = document.getElementById(successId);
       ok.style.display = 'block';
-      setTimeout(() => ok.style.display = 'none', 6000);
-      inputs.forEach(inp => inp.value = '');
+      panel.querySelectorAll('input:not([type=checkbox]), select, textarea').forEach(inp => inp.value = '');
+      panel.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
       gtag('event', 'form_submit', { event_category: 'formulario', event_label: tipo });
     })
     .catch(() => {
       const err = document.getElementById(errorId);
       err.style.display = 'block';
-      setTimeout(() => err.style.display = 'none', 6000);
+      setTimeout(() => err.style.display = 'none', 8000);
     })
     .finally(() => {
       btn.disabled = false;
@@ -328,25 +473,4 @@ document.querySelectorAll("form").forEach(form => {
     let params = {};
 
     // agarrar todos los inputs del form
-    this.querySelectorAll("input, textarea, select").forEach(inp => {
-      if (inp.name) {
-        params[inp.name] = inp.value;
-      }
-    });
-
-    // detectar tipo de formulario
-    params["tipo_formulario"] = this.id || "formulario";
-
-    emailjs.send(SERVICE_ID, TEMPLATE_ID, params)
-      .then(() => {
-        alert("Mensaje enviado correctamente 🙌");
-        this.reset();
-      })
-      .catch((error) => {
-        alert("Error al enviar 😢");
-        console.log(error);
-      });
-  });
-});
-</script>
-</body>
+    this.querySelectorAll("input, textarea
